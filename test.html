@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Repo galaxy test</title><iframe id="f" src="index.html" style="width:1400px;height:900px"></iframe><script>
+const post=o=>fetch('/__result',{method:'POST',body:JSON.stringify(o)}),wait=ms=>new Promise(r=>setTimeout(r,ms));
+f.onload=async()=>{const w=f.contentWindow,d=w.document,ev=x=>w.eval(x),key=k=>w.dispatchEvent(new w.KeyboardEvent('keydown',{key:k}));
+ const t=async(name,fn)=>{let m;try{m=await fn()}catch(e){m=''+e}await post({status:m===true?'pass':'fail',name,msg:''+m})};
+ await wait(500);
+ await t('no planets overlap inside a ring system',()=>ev(`(()=>{let bad=0;const all2=o=>{for(let i=0;i<o.kids.length;i++)for(let j=i+1;j<o.kids.length;j++){const a=o.kids[i],b=o.kids[j];place(a);place(b);if(Math.hypot(a.x-b.x,a.y-b.y)<(a.ext+b.ext)*.97)bad++}o.kids.forEach(all2)};clusters.forEach(all2);return bad||true})()`));
+ await t('clusters do not overlap',()=>ev(`clusters.every((a,i)=>clusters.every((b,j)=>i===j||Math.hypot(a.x-b.x,a.y-b.y)>=a.ext+b.ext))`));
+ await t('fast travel lands on the cluster',async()=>{[...d.querySelectorAll('#list .row')].find(r=>r.textContent.startsWith('Godot')).click();await wait(3800);return ev(`!fly&&sel.name==='godot'&&Math.hypot(cam.x-sel.x,cam.y-sel.y)<1`)});
+ await t('search travels to a moving repo',async()=>{const q=d.querySelector('#q');q.value='kubernetes/kubernetes';q.oninput();q.onkeydown({key:'Enter',stopPropagation(){}});await wait(3800);return ev(`sel.name==='kubernetes/kubernetes'&&Math.hypot(cam.x-sel.x,cam.y-sel.y)<.5||JSON.stringify([sel&&sel.name,cam])`)});
+ await t('escape goes up to the topic',async()=>{key('Escape');return ev(`sel.kind==='sun'||sel.kind==='star'`)});
+ await t('gems and random jump',async()=>{key('g');key('r');return ev(`gemOn&&sel.gem===true`)});
+ await t('drawing keeps up',()=>{const ms=ev(`(()=>{fly=null;follow=null;cam={x:world.x,y:world.y,z:homeZ()};const a=performance.now();for(let i=0;i<20;i++)draw();return(performance.now()-a)/20})()`);return ms<33?true:ms.toFixed(1)+' ms per picture'});
+ post({status:'done'})}
+</script>

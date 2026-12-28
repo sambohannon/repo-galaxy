@@ -1,0 +1,11 @@
+{
+ "Web": ["react","vue","svelte","css","nodejs","nextjs","wordpress"],
+ "AI": ["llm","computer-vision","pytorch","ai-agents","speech-recognition","stable-diffusion"],
+ "Games": ["game-engine","godot","unity","emulator","minecraft"],
+ "Systems": ["linux","operating-system","compiler","terminal","embedded","neovim"],
+ "Data": ["database","data-visualization","data-science","search-engine"],
+ "Infrastructure": ["kubernetes","docker","self-hosted","monitoring","networking"],
+ "Security": ["security","cryptography","privacy"],
+ "Making": ["3d-printing","robotics","home-automation","cad","music","maps"],
+ "Mobile": ["android","ios","flutter"]
+}
