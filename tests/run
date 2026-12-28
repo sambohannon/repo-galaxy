@@ -1,0 +1,7 @@
+#!/bin/sh
+# Every test of the atlas, with this folder's own page-test. One line when all pass, else what failed. Exit 1 on a failure.
+cd "$(dirname "$0")/.." || exit 1
+PATH="$PWD/tests:$PATH"; export PATH
+out=$(./atlas-check.sh 2>&1); echo "$out"
+set -- $(echo "$out" | sed -n 's/^\([0-9]*\) passed of \([0-9]*\)$/\1 \2/p')
+[ -n "$1" ] && [ "$1" = "$2" ] && ! echo "$out" | grep -q '^FAIL'
